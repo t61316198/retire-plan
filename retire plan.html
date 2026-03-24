@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>退休規劃顧問諮詢系統</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f8fafc;
+        }
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .need-card {
+            transition: all 0.3s ease;
+        }
+        .need-card.active {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-slate-800">退休規劃顧問諮詢系統</h1>
+            <p class="text-slate-500 mt-2">專業保險業務專用 — 客戶背景參數建模與需求分析</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left: Parameter Input Form (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- 基本背景 -->
+                <section class="card p-6 border-l-4 border-blue-600">
+                    <div class="flex items-center mb-6 space-x-2">
+                        <h2 class="text-xl font-semibold text-slate-700">基本背景資料</h2>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">客戶年齡</label>
+                            <div class="relative">
+                                <input type="number" id="ageInput" placeholder="請輸入數字" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                                <span class="absolute right-3 top-2.5 text-slate-400">歲</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">生理性別</label>
+                            <div class="flex space-x-4">
+                                <label class="flex-1 flex items-center justify-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50 border-slate-300 transition-all" id="label-gender-male">
+                                    <input type="radio" name="gender" value="男" class="hidden" onchange="updateGenderUI('男')"> 男
+                                </label>
+                                <label class="flex-1 flex items-center justify-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50 border-slate-300 transition-all" id="label-gender-female">
+                                    <input type="radio" name="gender" value="女" class="hidden" onchange="updateGenderUI('女')"> 女
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 婚姻狀態 (已調整名稱) -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">婚姻狀態</label>
+                            <select id="spouse" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                                <option value="">請選擇...</option>
+                                <option value="單身">單身</option>
+                                <option value="已婚">已婚</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">居住狀況</label>
+                            <select id="living" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                                <option value="">請選擇...</option>
+                                <option value="獨居">獨居</option>
+                                <option value="兩老">兩老 (僅夫妻)</option>
+                                <option value="家人共居">家人共居</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 家庭與財務 -->
+                <section class="card p-6 border-l-4 border-green-600">
+                    <div class="flex items-center mb-6 space-x-2">
+                        <h2 class="text-xl font-semibold text-slate-700">家庭與財務狀態</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">家庭結構</label>
+                            <select id="family" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                                <option value="">請選擇...</option>
+                                <option value="單身">單身</option>
+                                <option value="頂客族">頂客族 (DINKs)</option>
+                                <option value="三明治族群">三明治族群 (上有老下有小)</option>
+                                <option value="空巢">空巢期</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">主要財務來源</label>
+                            <select id="source" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                                <option value="">請選擇...</option>
+                                <option value="上班族">上班族</option>
+                                <option value="自由職業">自由職業</option>
+                                <option value="企業家 (創業者)">企業家 (創業者)</option>
+                                <option value="投資人">投資人</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">房產狀況</label>
+                            <select id="property" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                                <option value="">請選擇...</option>
+                                <option value="無房">無房 (租屋或其它)</option>
+                                <option value="有房">有房</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">預估資產總值 (包含存款/股票/基金)</label>
+                            <div class="relative">
+                                <input type="number" id="assetInput" placeholder="請輸入金額" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                                <span class="absolute right-3 top-2.5 text-slate-400">萬 TWD</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="flex justify-end pt-4">
+                    <button id="generateBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-xl shadow-lg transition-transform active:scale-95 flex items-center">
+                        <span>生成顧問分析報告</span>
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Results / Summary (5 cols) -->
+            <div class="lg:col-span-5">
+                <div class="sticky top-8 space-y-6">
+                    <div id="summaryCard" class="card p-6 border-t-4 border-blue-500 min-h-[500px]">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            退休規劃核心建議
+                        </h3>
+                        
+                        <div id="placeholderText" class="text-slate-400 italic text-sm py-20 text-center">
+                            請在左側輸入客戶資料以分析四大退休需求
+                        </div>
+
+                        <div id="summaryContent" class="hidden space-y-8">
+                            <!-- 分析摘要 -->
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase font-bold mb-1">客戶屬性</p>
+                                    <div id="tagCloud" class="flex flex-wrap gap-2"></div>
+                                </div>
+                                <div class="text-right">
+                                    <span id="res-wealth" class="px-2 py-1 bg-emerald-100 text-emerald-700 rounded text-xs font-bold"></span>
+                                </div>
+                            </div>
+
+                            <!-- 四大需求優先級分析 -->
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-700 mb-4 border-b pb-2">四大退休需求評估</h4>
+                                <div id="needsGrid" class="grid grid-cols-2 gap-3">
+                                    <!-- 需求卡片將由 JS 生成 -->
+                                </div>
+                            </div>
+
+                            <!-- 商品建議區 -->
+                            <div id="productSection" class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <h4 class="text-sm font-bold text-blue-800 mb-3 flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"></path></svg>
+                                    針對首要需求之對應商品
+                                </h4>
+                                <ul id="productList" class="space-y-2">
+                                    <!-- 商品列表將由 JS 生成 -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let selectedGender = "";
+        const NEEDS_CONFIG = {
+            cashflow: { label: "日常金流需求", color: "bg-cyan-50", text: "text-cyan-700", border: "border-cyan-200", products: ["還本型壽險", "利變型壽險", "投資型保單 (VA/VUL/VL)"] },
+            medical: { label: "醫療需求", color: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-200", products: ["醫療險 (住院/手術/實支實付)", "意外險", "重疾險"] },
+            care: { label: "照護需求", color: "bg-teal-50", text: "text-teal-700", border: "border-teal-200", products: ["長照險", "特定傷病險 (類長照)"] },
+            legacy: { label: "傳承需求", color: "bg-indigo-50", text: "text-indigo-700", border: "border-indigo-200", products: ["終身壽險", "保險金信託"] }
+        };
+
+        function updateGenderUI(gender) {
+            selectedGender = gender;
+            const maleLabel = document.getElementById('label-gender-male');
+            const femaleLabel = document.getElementById('label-gender-female');
+            maleLabel.className = gender === '男' ? "flex-1 flex items-center justify-center p-2.5 border rounded-lg cursor-pointer bg-blue-100 border-blue-500 text-blue-700 font-medium" : "flex-1 flex items-center justify-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50 border-slate-300";
+            femaleLabel.className = gender === '女' ? "flex-1 flex items-center justify-center p-2.5 border rounded-lg cursor-pointer bg-pink-100 border-pink-500 text-pink-700 font-medium" : "flex-1 flex items-center justify-center p-2.5 border rounded-lg cursor-pointer hover:bg-slate-50 border-slate-300";
+        }
+
+        document.getElementById('generateBtn').addEventListener('click', () => {
+            const age = parseInt(document.getElementById('ageInput').value);
+            const assets = parseInt(document.getElementById('assetInput').value || 0);
+            const property = document.getElementById('property').value;
+            const family = document.getElementById('family').value;
+            const source = document.getElementById('source').value;
+
+            if (isNaN(age) || !family) {
+                alert("請填寫必要的年齡與家庭資料。");
+                return;
+            }
+
+            // --- 背後邏輯：財富分層 ---
+            let wealthTier = "Mass";
+            if (assets >= 3000) wealthTier = "高資";
+            else if (property === "有房" || assets >= 1000) wealthTier = "中產";
+
+            // --- 背後邏輯：需求加權 (Scoring Model) ---
+            let scores = { cashflow: 5, medical: 5, care: 5, legacy: 2 };
+
+            // 根據年齡調整
+            if (age < 45) { scores.cashflow += 5; scores.medical += 3; }
+            else if (age < 65) { scores.care += 4; scores.cashflow += 3; }
+            else { scores.medical += 5; scores.care += 6; scores.cashflow -= 2; }
+
+            // 根據財富調整
+            if (wealthTier === "高資") { scores.legacy += 10; scores.cashflow += 5; }
+            else if (wealthTier === "中產") { scores.care += 4; scores.medical += 3; }
+            else { scores.cashflow += 6; scores.medical += 4; scores.legacy = 0; }
+
+            // 根據家庭調整
+            if (family === "單身" || family === "頂客族") { scores.care += 5; scores.cashflow += 2; }
+            if (family === "三明治族群") { scores.legacy += 5; scores.medical += 4; }
+
+            // 排序需求
+            const sortedNeeds = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+
+            // --- UI 更新 ---
+            document.getElementById('placeholderText').classList.add('hidden');
+            document.getElementById('summaryContent').classList.remove('hidden');
+            document.getElementById('res-wealth').textContent = wealthTier + "客群";
+            
+            // 標籤雲
+            const tagCloud = document.getElementById('tagCloud');
+            tagCloud.innerHTML = '';
+            [age + '歲', family, source].forEach(t => {
+                const s = document.createElement('span');
+                s.className = "px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-bold";
+                s.textContent = t;
+                tagCloud.appendChild(s);
+            });
+
+            // 生成需求網格
+            const needsGrid = document.getElementById('needsGrid');
+            needsGrid.innerHTML = '';
+            sortedNeeds.forEach(([key, score], index) => {
+                const cfg = NEEDS_CONFIG[key];
+                const div = document.createElement('div');
+                div.className = `need-card p-3 rounded-lg border-2 ${cfg.color} ${cfg.border} ${index < 2 ? 'active shadow-sm' : 'opacity-60 border-transparent'}`;
+                div.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-bold ${cfg.text}">${cfg.label}</span>
+                        ${index < 2 ? '<span class="text-[10px] bg-blue-500 text-white px-1 rounded">重點</span>' : ''}
+                    </div>
+                    <div class="mt-2 h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-current ${cfg.text}" style="width: ${Math.min(score * 8, 100)}%"></div>
+                    </div>
+                `;
+                needsGrid.appendChild(div);
+            });
+
+            // 生成商品列表 (取前兩大需求)
+            const productList = document.getElementById('productList');
+            productList.innerHTML = '';
+            const topTwo = sortedNeeds.slice(0, 2);
+            topTwo.forEach(([key]) => {
+                const cfg = NEEDS_CONFIG[key];
+                cfg.products.forEach(p => {
+                    const li = document.createElement('li');
+                    li.className = "flex items-center text-sm text-slate-700 bg-white p-2 rounded border border-slate-100";
+                    li.innerHTML = `<span class="w-2 h-2 rounded-full mr-2 ${cfg.text} bg-current"></span> ${p}`;
+                    productList.appendChild(li);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
